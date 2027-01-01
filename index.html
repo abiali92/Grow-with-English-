@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grow with English - Kelas 1 SD/MI Semester 2 (Offline)</title>
+    <style>
+        /* =========================================================
+           CSS MURNI 100% OFFLINE (TANPA TAILWIND & TANPA GOOGLE FONTS)
+           ========================================================= */
+        :root {
+            --font-fun: ui-rounded, 'Trebuchet MS', 'Comic Sans MS', system-ui, -apple-system, sans-serif;
+            --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --bg-page: #f0f9ff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --sky-500: #0ea5e9;
+            --sky-600: #0284c7;
+            --orange-500: #f97316;
+            --orange-600: #ea580c;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --amber-400: #fbbf24;
+            --amber-500: #f59e0b;
+            --amber-600: #d97706;
+            --purple-500: #a855f7;
+            --purple-600: #9333ea;
+            --indigo-500: #6366f1;
+            --indigo-600: #4f46e5;
+            --rose-500: #f43f5e;
+            --rose-600: #e11d48;
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.10);
+            --shadow-lg: 0 20px 35px -8px rgba(15, 23, 42, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background: var(--bg-page);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        body {
+            padding-bottom: 92px;
+        }
+
+        h1, h2, h3, h4, .font-fun {
+            font-family: var(--font-fun);
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Header Langit & Awan */
+        .sky-header {
+            background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 65%, #e0f2fe 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 24px 16px 38px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 9999px;
+            pointer-events: none;
+        }
+
+        .cloud-1 { width: 80px; height: 28px; top: 16px; left: 12px; }
+        .cloud-2 { width: 48px; height: 20px; top: 32px; left: 48px; }
+        .cloud-3 { width: 96px; height: 32px; top: 16px; right: 16px; }
+        .cloud-4 { width: 56px; height: 20px; top: 40px; right: 64px; }
+
+        .header-inner {
+            position: relative;
+            z-index: 10;
+            max-width: 768px;
+            margin: 0 auto;
+        }
+
+        .app-title {
+            font-size: clamp(1.65rem, 5vw, 2.3rem);
+            font-weight: 800;
+            color: var(--amber-400);
+            text-shadow: 0 3px 0 rgba(180, 83, 9, 0.9);
+            letter-spacing: 0.03em;
+            line-height: 1.15;
+        }
+
+        .app-subtitle {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #0c4a6e;
+            margin-top: 6px;
+        }
+
+        .badge-kurikulum {
+            display: inline-block;
+            margin-top: 8px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #075985;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 9999px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 768px;
+            margin: -20px auto 0;
+            padding: 0 16px;
+            position: relative;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* Kartu & Efek Interaksi */
+        .card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 18px;
+            box-shadow: var(--shadow-md);
+            border: 2px solid #e0f2fe;
+        }
+
+        .btn-bounce {
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.14s ease;
+        }
+
+        .btn-bounce:active {
+            transform: scale(0.95) translateY(1px);
+        }
+
+        .card-hover {
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.12);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.86); opacity: 0; }
+            70% { transform: scale(1.04); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Kartu Profil Beranda (2 Baris agar nama tidak terpotong) */
+        .profile-top-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .avatar-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fde68a, #fed7aa);
+            border: 2px solid var(--amber-400);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .profile-greeting-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .profile-greeting {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+            white-space: normal;
+            word-break: break-word;
+        }
+
+        .profile-sub {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .profile-bottom-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .badge-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pill-badge {
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 9999px;
+        }
+
+        .pill-points {
+            color: #b45309;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+        }
+
+        .pill-streak {
+            color: #c2410c;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+        }
+
+        .ctrl-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-rate {
+            white-space: nowrap;
+            padding: 0 10px;
+            height: 36px;
+            border-radius: 12px;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .btn-icon-sky {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+
+        .btn-icon-slate {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Daftar Section */
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Kartu Unit */
+        .unit-card {
+            border-radius: 24px;
+            padding: 16px 18px;
+            border: 2px solid;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .unit-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .unit-num {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            opacity: 0.85;
+            display: inline-block;
+        }
+
+        .unit-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-top: 2px;
+        }
+
+        .unit-desc {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #475569;
+            margin: 4px 0 10px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 9999px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 0.5s ease;
+        }
+
+        .unit-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .unit-progress-text {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .unit-emoji {
+            font-size: 3rem;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        /* Tema Warna Per Unit */
+        .theme-unit6 { background: linear-gradient(90deg, #fffbeb, #fff7ed); border-color: #fcd34d; color: #92400e; }
+        .theme-unit6 .progress-fill { background: var(--orange-500); }
+        .theme-unit6 .btn-unit { background: var(--orange-500); color: var(--white); }
+
+        .theme-unit7 { background: linear-gradient(90deg, #f0f9ff, #eff6ff); border-color: #7dd3fc; color: #075985; }
+        .theme-unit7 .progress-fill { background: var(--sky-500); }
+        .theme-unit7 .btn-unit { background: var(--sky-500); color: var(--white); }
+
+        .theme-unit8 { background: linear-gradient(90deg, #ecfdf5, #f0fdf4); border-color: #6ee7b7; color: #065f46; }
+        .theme-unit8 .progress-fill { background: var(--emerald-500); }
+        .theme-unit8 .btn-unit { background: var(--emerald-500); color: var(--white); }
+
+        .theme-unit9 { background: linear-gradient(90deg, #faf5ff, #f5f3ff); border-color: #d8b4fe; color: #6b21a8; }
+        .theme-unit9 .progress-fill { background: var(--purple-500); }
+        .theme-unit9 .btn-unit { background: var(--purple-500); color: var(--white); }
+
+        .theme-review2 { background: linear-gradient(90deg, #fef3c7, #fef9c3, #fef3c7); border-color: #fbbf24; color: #78350f; }
+        .theme-review2 .progress-fill { background: var(--amber-500); }
+        .theme-review2 .btn-unit { background: var(--amber-500); color: var(--white); }
+
+        .hdr-unit6 { background: linear-gradient(90deg, #fbbf24, #f97316); }
+        .hdr-unit7 { background: linear-gradient(90deg, #38bdf8, #3b82f6); }
+        .hdr-unit8 { background: linear-gradient(90deg, #34d399, #22c55e); }
+        .hdr-unit9 { background: linear-gradient(90deg, #c084fc, #8b5cf6); }
+        .hdr-review2 { background: linear-gradient(90deg, #2563eb, #4f46e5); }
+
+        /* Tombol Umum */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: var(--font-fun);
+            font-weight: 700;
+            border-radius: 14px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-xs { padding: 6px 12px; font-size: 0.75rem; border-radius: 12px; }
+        .btn-lg { padding: 12px 24px; font-size: 0.95rem; border-radius: 16px; }
+        .btn-block { width: 100%; }
+        .btn-sky { background: var(--sky-500); color: var(--white); }
+        .btn-emerald { background: var(--emerald-500); color: var(--white); }
+        .btn-amber { background: var(--amber-500); color: var(--white); }
+        .btn-indigo { background: var(--indigo-500); color: var(--white); }
+        .btn-rose { background: var(--rose-500); color: var(--white); }
+        .btn-light { background: var(--white); color: #334155; border: 2px solid #e2e8f0; }
+        .btn-slate { background: #f1f5f9; color: #334155; }
+        .btn-soft-sky { background: #e0f2fe; color: #0369a1; }
+        .btn-soft-emerald { background: #d1fae5; color: #065f46; }
+
+        /* Detail Unit Header & Tabs */
+        .detail-banner {
+            border-radius: 24px;
+            padding: 20px;
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .detail-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 3px 10px;
+            border-radius: 9999px;
+        }
+
+        .detail-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-top: 6px;
+            line-height: 1.2;
+        }
+
+        .detail-desc {
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0.95;
+            margin-top: 4px;
+        }
+
+        .tabs-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: rgba(226, 232, 240, 0.75);
+            padding: 6px;
+            border-radius: 18px;
+        }
+
+        .tab-btn {
+            padding: 9px 6px;
+            border-radius: 12px;
+            font-family: var(--font-fun);
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        .tab-active {
+            background: var(--white);
+            color: #2563eb;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            border-bottom: 3px solid #3b82f6;
+        }
+
+        /* Grid Kosakata & Kamus */
+        .grid-vocab {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .grid-vocab {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .vocab-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 14px 10px;
+            border: 2px solid #f1f5f9;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .vocab-emoji { font-size: 2.35rem; user-select: none; }
+        .vocab-en { font-size: 1rem; font-weight: 800; color: var(--text-main); text-transform: capitalize; }
+        .vocab-id { font-size: 0.78rem; font-weight: 700; color: #475569; margin-top: 2px; }
+        .vocab-phon { font-size: 0.7rem; font-weight: 700; color: var(--amber-600); font-style: italic; margin-top: 2px; }
+        .vocab-ex { font-size: 0.68rem; color: #94a3b8; margin-top: 3px; }
+
+        /* Kartu Kalimat */
+        .sentence-card {
+            background: var(--white);
+            border-radius: 22px;
+            padding: 14px 16px;
+            border: 2px solid #f1f5f9;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .sentence-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .sentence-emoji {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            flex-shrink: 0;
+        }
+
+        .sentence-en { font-size: 1rem; font-weight: 800; color: #0369a1; }
+        .sentence-id { font-size: 0.82rem; font-weight: 600; color: #475569; }
+        .sentence-phon { font-size: 0.72rem; font-weight: 700; color: var(--amber-600); font-style: italic; }
+
+        /* Kuis & Game */
+        .quiz-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .quiz-badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 12px;
+            border-radius: 9999px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        @media (min-width: 540px) {
+            .quiz-options { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .quiz-opt-btn {
+            background: var(--white);
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 13px;
+            font-family: var(--font-fun);
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #334155;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quiz-opt-btn:hover {
+            background: #f0f9ff;
+            border-color: #38bdf8;
+        }
+
+        .game-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .game-card-btn {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 16px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .game-card-btn:hover {
+            background: #eef2ff;
+            border-color: #818cf8;
+        }
+
+        /* Form Input & Select */
+        .field-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+
+        .input-box, .select-box {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            border: 2px solid #cbd5e1;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: #f8fafc;
+            outline: none;
+        }
+
+        .input-box:focus, .select-box:focus {
+            border-color: var(--sky-500);
+            background: var(--white);
+        }
+
+        .row-flex {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+        }
+
+        .avatar-opt {
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1.5rem;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-opt.active {
+            background: #fef3c7;
+            border-color: var(--amber-400);
+            transform: scale(1.06);
+        }
+
+        .speed-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .speed-opt {
+            padding: 10px 6px;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            color: #64748b;
+            font-family: var(--font-fun);
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .speed-opt.active-slow {
+            background: #fef3c7;
+            border-color: var(--amber-400);
+            color: #92400e;
+        }
+
+        .speed-opt.active-normal {
+            background: #e0f2fe;
+            border-color: #38bdf8;
+            color: #075985;
+        }
+
+        /* Materi Card */
+        .materi-card {
+            border-radius: 24px;
+            padding: 16px;
+            border: 2px solid;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .materi-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+            border-top: 2px solid #f1f5f9;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .bottom-nav-inner {
+            max-width: 768px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 8px 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            color: #64748b;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 28px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .nav-item.nav-active {
+            color: var(--orange-500);
+        }
+
+        .nav-item.nav-active .nav-icon {
+            background: #ffedd5;
+            transform: scale(1.08);
+        }
+
+        /* Modal Kustom */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--white);
+            border-radius: 26px;
+            padding: 24px;
+            max-width: 360px;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .modal-emoji { font-size: 3rem; margin-bottom: 8px; }
+        .modal-title { font-size: 1.3rem; font-weight: 800; color: var(--text-main); }
+        .modal-msg { font-size: 0.9rem; font-weight: 600; color: #475569; margin: 8px 0 18px; }
+        .modal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+        .text-center { text-align: center; }
+        .muted-note { font-size: 0.72rem; font-weight: 600; color: #64748b; margin-top: 4px; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER TEMA LANGIT & AWAN -->
+    <header class="sky-header">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="cloud cloud-4"></div>
+        <div class="header-inner">
+            <h1 class="app-title font-fun">GROW WITH ENGLISH</h1>
+            <p class="app-subtitle">KELAS 1 SD/MI • SEMESTER 2</p>
+            <span class="badge-kurikulum">Kurikulum Merdeka (KBC) • Versi Offline</span>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="container">
+
+        <!-- KARTU PROFIL BERANDA (2 BARIS: NAMA UTUH DI LAYAR HP) -->
+        <section id="profile-banner" class="card">
+            <div class="profile-top-row">
+                <div id="banner-avatar" class="avatar-circle">🧒</div>
+                <div class="profile-greeting-wrap">
+                    <h2 class="profile-greeting font-fun">
+                        Halo, <span id="student-name-display">Adi</span>!
+                    </h2>
+                    <p class="profile-sub">Kelas 1 SD/MI • Semester 2</p>
+                </div>
+            </div>
+
+            <div class="profile-bottom-row">
+                <div class="badge-group">
+                    <span class="pill-badge pill-points">⭐ <span id="total-points">0</span> Poin</span>
+                    <span class="pill-badge pill-streak">🔥 <span id="streak-days">1</span> Hari</span>
+                </div>
+                <div class="ctrl-group">
+                    <button type="button" data-action="toggle-rate" id="btn-rate" class="btn-bounce btn-rate font-fun" title="Ubah Kecepatan Suara">🐢 0.70x</button>
+                    <button type="button" data-action="test-voice" class="btn-bounce btn-icon btn-icon-sky" title="Test Suara">🔊</button>
+                    <button type="button" data-action="nav" data-view="profil" class="btn-bounce btn-icon btn-icon-slate" title="Pengaturan Profil">⚙️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 1: BERANDA -->
+        <section id="view-beranda" class="stack">
+            <div id="units-list" class="stack"></div>
+        </section>
+
+        <!-- VIEW 2: DETAIL UNIT -->
+        <section id="view-unit-detail" class="hidden stack">
+            <div>
+                <button type="button" data-action="nav" data-view="beranda" class="btn-bounce btn btn-light btn-xs">
+                    ← Kembali ke Beranda
+                </button>
+            </div>
+
+            <div id="unit-banner" class="detail-banner hdr-unit6">
+                <div>
+                    <span id="detail-unit-num" class="detail-badge">UNIT 6</span>
+                    <h2 id="detail-unit-title" class="detail-title font-fun">I Have Two Cats</h2>
+                    <p id="detail-unit-desc" class="detail-desc">Hewan Peliharaan & Angka 1–10</p>
+                </div>
+                <div id="detail-unit-emoji" class="unit-emoji">🐱</div>
+            </div>
+
+            <div id="unit-tabs" class="tabs-bar">
+                <button type="button" id="tab-kosakata" data-action="unit-tab" data-tab="kosakata" class="btn-bounce tab-btn">📚 Kosakata</button>
+                <button type="button" id="tab-kalimat" data-action="unit-tab" data-tab="kalimat" class="btn-bounce tab-btn">💬 Kalimat</button>
+                <button type="button" id="tab-kuis" data-action="unit-tab" data-tab="kuis" class="btn-bounce tab-btn">⭐ Kuis</button>
+            </div>
+
+            <div id="unit-tab-content"></div>
+        </section>
+
+        <!-- VIEW 3: MATERI -->
+        <section id="view-materi" class="hidden stack">
+            <div class="card">
+                <h2 class="font-fun" style="font-size:1.2rem; color:#075985;">📖 Pilih Materi Belajar</h2>
+                <p class="profile-sub">Pilih unit di bawah untuk langsung belajar Kosakata, Kalimat, atau Kuis.</p>
+            </div>
+            <div id="materi-list" class="stack"></div>
+        </section>
+
+        <!-- VIEW 4: PERMAINAN (TEBAK SUARA) -->
+        <section id="view-permainan" class="hidden stack">
+            <div class="card text-center">
+                <div class="quiz-top">
+                    <span class="pill-badge" style="background:#e0e7ff; color:#4338ca;">🎮 Tebak Suara!</span>
+                    <span class="pill-badge pill-points">Skor Game: <span id="game-score">0</span></span>
+                </div>
+                <p style="font-size:0.88rem; font-weight:700; color:#475569; margin-bottom:14px;">
+                    Dengarkan kata Bahasa Inggris yang diucapkan, lalu pilih gambar yang benar!
+                </p>
+                <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                    <button type="button" data-action="play-game-audio" class="btn-bounce btn btn-indigo btn-lg">🔊 Putar Suara</button>
+                    <button type="button" data-action="next-game" class="btn-bounce btn btn-slate">🔄 Kata Lain</button>
+                </div>
+                <div id="game-options" class="game-options"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 5: KAMUS MINI -->
+        <section id="view-kamus" class="hidden stack">
+            <div class="card">
+                <h2 class="font-fun" style="font-size:1.2rem; color:#065f46; margin-bottom:4px;">📚 Kamus Mini Unit 6–9</h2>
+                <p class="profile-sub" style="margin-bottom:10px;">Cari kata Bahasa Inggris, artinya, atau cara bacanya.</p>
+                <input id="kamus-search" type="search" class="input-box" placeholder="Cari kata (contoh: cat, mangga, boneka, swing)...">
+            </div>
+            <div id="kamus-list" class="grid-vocab"></div>
+        </section>
+
+        <!-- VIEW 6: PROFIL & PENGATURAN SUARA -->
+        <section id="view-profil" class="hidden stack">
+            <div class="card stack">
+                <div class="profile-top-row">
+                    <div id="profile-avatar-preview" class="avatar-circle">🧒</div>
+                    <div>
+                        <h2 class="font-fun" style="font-size:1.25rem;">Profil Siswa</h2>
+                        <p class="profile-sub">Total <span id="profile-total-points">0</span> Poin • Streak <span id="profile-streak">1 Hari</span></p>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="input-student-name" class="field-label">Nama Siswa</label>
+                    <div class="row-flex">
+                        <input id="input-student-name" type="text" maxlength="24" class="input-box" placeholder="Ketik nama siswa...">
+                        <button type="button" data-action="save-name" class="btn-bounce btn btn-sky" style="flex-shrink:0;">Simpan</button>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="field-label">Pilih Avatar</span>
+                    <div id="avatar-picker" class="avatar-grid"></div>
+                </div>
+            </div>
+
+            <div class="card stack" style="border-color:#fde68a;">
+                <h3 class="font-fun" style="font-size:1.1rem; color:#92400e;">🔊 Pengaturan Suara (Text-to-Speech)</h3>
+
+                <div>
+                    <span class="field-label">Kecepatan Suara</span>
+                    <div class="speed-grid">
+                        <button type="button" id="rate-opt-vslow" data-action="set-speed" data-speed="0.58" class="btn-bounce speed-opt">
+                            🐌 0.58x<br><small>Sangat Pelan</small>
+                        </button>
+                        <button type="button" id="rate-opt-slow" data-action="set-speed" data-speed="0.70" class="btn-bounce speed-opt">
+                            🐢 0.70x<br><small>Pelan</small>
+                        </button>
+                        <button type="button" id="rate-opt-normal" data-action="set-speed" data-speed="0.85" class="btn-bounce speed-opt">
+                            🐇 0.85x<br><small>Normal</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="voice-select" class="field-label">Pilih Voice Bahasa Inggris (en-US / en-GB)</label>
+                    <select id="voice-select" class="select-box"></select>
+                    <p id="voice-status" class="muted-note"></p>
+                </div>
+
+                <button type="button" data-action="test-voice" class="btn-bounce btn btn-amber btn-block">
+                    🔊 Test Suara Sekarang
+                </button>
+            </div>
+
+            <div class="card" style="border-color:#fecdd3; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <div>
+                    <h3 class="font-fun" style="font-size:1rem; color:#be123c;">Reset Progres Belajar</h3>
+                    <p class="profile-sub">Hapus semua bintang & kembalikan skor unit ke 0.</p>
+                </div>
+                <button type="button" data-action="confirm-reset" class="btn-bounce btn btn-rose btn-xs" style="flex-shrink:0;">
+                    🔄 Reset
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NAVIGASI BAWAH (5 TAB TETAP) -->
+    <nav class="bottom-nav">
+        <div class="bottom-nav-inner">
+            <button type="button" data-action="nav" data-view="beranda" id="nav-beranda" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span>Beranda</span>
+            </button>
+            <button type="button" data-action="nav" data-view="materi" id="nav-materi" class="nav-item">
+                <span class="nav-icon">📖</span>
+                <span>Materi</span>
+            </button>
+            <button type="button" data-action="nav" data-view="permainan" id="nav-permainan" class="nav-item">
+                <span class="nav-icon">🎮</span>
+                <span>Main</span>
+            </button>
+            <button type="button" data-action="nav" data-view="kamus" id="nav-kamus" class="nav-item">
+                <span class="nav-icon">📚</span>
+                <span>Kamus</span>
+            </button>
+            <button type="button" data-action="nav" data-view="profil" id="nav-profil" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span>Profil</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MODAL KUSTOM (PENGGANTI alert / confirm) -->
+    <div id="custom-modal" class="modal-backdrop">
+        <div class="modal-box animate-pop">
+            <div id="modal-emoji" class="modal-emoji">🎉</div>
+            <h3 id="modal-title" class="modal-title font-fun">Judul</h3>
+            <p id="modal-msg" class="modal-msg">Pesan</p>
+            <div id="modal-actions" class="modal-actions"></div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // =========================================================
+            // DATA MATERI GROW WITH ENGLISH (ERLANGGA) - SEMESTER 2
+            // =========================================================
+            const AVATARS = ['🧒', '👧', '👦', '🐱', '🐰', '🐼'];
+
+            const UNITS = [
+                {
+                    id: 'unit6',
+                    number: 'UNIT 6',
+                    title: 'I Have Two Cats',
+                    desc: 'Hewan Peliharaan & Angka 1–10',
+                    emoji: '🐱',
+                    themeClass: 'theme-unit6',
+                    headerClass: 'hdr-unit6',
+                    isReview: false,
+                    vocab: [
+                        { en: 'cat', id: 'Kucing', emoji: '🐱', phon: 'kæt / ket', ex: 'I have a cat.' },
+                        { en: 'dog', id: 'Anjing', emoji: '🐶', phon: 'dɒɡ / dog', ex: 'I have one dog.' },
+                        { en: 'bird', id: 'Burung', emoji: '🐦', phon: 'bɜːd / berd', ex: 'It is a small bird.' },
+                        { en: 'fish', id: 'Ikan', emoji: '🐟', phon: 'fɪʃ / fis', ex: 'She has five fish.' },
+                        { en: 'rabbit', id: 'Kelinci', emoji: '🐰', phon: 'ˈræbɪt / re-bit', ex: 'The rabbit is cute.' },
+                        { en: 'turtle', id: 'Kura-kura', emoji: '🐢', phon: 'ˈtɜːtl / ter-tel', ex: 'I have a turtle.' },
+                        { en: 'one cat', id: 'Satu kucing', emoji: '1️⃣🐱', phon: 'wan ket', ex: 'I have one cat.' },
+                        { en: 'two cats', id: 'Dua kucing', emoji: '2️⃣🐱', phon: 'tu kets', ex: 'I have two cats.' },
+                        { en: 'three birds', id: 'Tiga burung', emoji: '3️⃣🐦', phon: 'tri berds', ex: 'I have three birds.' },
+                        { en: 'four fish', id: 'Empat ikan', emoji: '4️⃣🐟', phon: 'for fis', ex: 'I see four fish.' }
+                    ],
+                    sentences: [
+                        { en: 'I have two cats.', id: 'Saya punya dua kucing.', emoji: '🐱🐱', phon: 'ai hev tu kets' },
+                        { en: 'I have one dog.', id: 'Saya punya satu anjing.', emoji: '🐶', phon: 'ai hev wan dog' },
+                        { en: 'I have three birds.', id: 'Saya punya tiga burung.', emoji: '🐦🐦🐦', phon: 'ai hev tri berds' },
+                        { en: 'She has five fish.', id: 'Dia (pr) punya lima ikan.', emoji: '🐟', phon: 'syi hes faiv fis' }
+                    ],
+                    quiz: [
+                        { q: 'Bahasa Inggris dari "Kucing" adalah...', options: ['dog', 'cat', 'bird', 'fish'], answer: 'cat', emoji: '🐱', speak: 'cat' },
+                        { q: 'Arti kalimat "I have two cats." adalah...', options: ['Saya punya satu anjing', 'Saya punya dua kucing', 'Saya punya tiga burung', 'Saya punya empat ikan'], answer: 'Saya punya dua kucing', emoji: '🐱🐱', speak: 'I have two cats.' },
+                        { q: 'Bahasa Inggris dari "Kura-kura" adalah...', options: ['rabbit', 'turtle', 'bird', 'dog'], answer: 'turtle', emoji: '🐢', speak: 'turtle' },
+                        { q: '"Three birds" artinya...', options: ['Dua kucing', 'Tiga burung', 'Empat ikan', 'Lima ikan'], answer: 'Tiga burung', emoji: '🐦🐦🐦', speak: 'three birds' },
+                        { q: 'Pilih hewan yang bernama "rabbit":', options: ['🐶', '🐟', '🐰', '🐢'], answer: '🐰', emoji: '❓', speak: 'rabbit' }
+                    ]
+                },
+                {
+                    id: 'unit7',
+                    number: 'UNIT 7',
+                    title: 'May I Play With Your Doll?',
+                    desc: 'Mainan & Meminta Izin dengan Sopan',
+                    emoji: '🧸',
+                    themeClass: 'theme-unit7',
+                    headerClass: 'hdr-unit7',
+                    isReview: false,
+                    vocab: [
+                        { en: 'doll', id: 'Boneka', emoji: '🪆', phon: 'dol', ex: 'This is my doll.' },
+                        { en: 'ball', id: 'Bola', emoji: '⚽', phon: 'bol', ex: 'Let us kick the ball.' },
+                        { en: 'toy car', id: 'Mobil mainan', emoji: '🚗', phon: 'toi kar', ex: 'He has a toy car.' },
+                        { en: 'kite', id: 'Layang-layang', emoji: '🪁', phon: 'kait', ex: 'My kite is high.' },
+                        { en: 'robot', id: 'Robot', emoji: '🤖', phon: 'row-bot', ex: 'I like my robot.' },
+                        { en: 'puzzle', id: 'Puzel', emoji: '🧩', phon: 'pa-zel', ex: 'It is a fun puzzle.' },
+                        { en: 'teddy bear', id: 'Boneka beruang', emoji: '🧸', phon: 'te-di ber', ex: 'My teddy bear is soft.' },
+                        { en: 'marble', id: 'Kelereng', emoji: '🔮', phon: 'mar-bel', ex: 'I have a blue marble.' }
+                    ],
+                    sentences: [
+                        { en: 'May I play with your doll?', id: 'Bolehkah saya bermain dengan bonekamu?', emoji: '🪆', phon: 'mei ai plei wid yor dol?' },
+                        { en: 'Yes, sure!', id: 'Ya, tentu!', emoji: '😊', phon: 'yes, syur!' },
+                        { en: 'Here you are.', id: 'Ini dia.', emoji: '🤝', phon: 'hir yu ar' },
+                        { en: 'Thank you.', id: 'Terima kasih.', emoji: '🙏', phon: 'tengk yu' },
+                        { en: "You're welcome.", id: 'Sama-sama.', emoji: '🌟', phon: 'yor wel-kem' }
+                    ],
+                    quiz: [
+                        { q: 'Apa arti dari "doll"?', options: ['Bola', 'Boneka', 'Robot', 'Puzel'], answer: 'Boneka', emoji: '🪆', speak: 'doll' },
+                        { q: '"May I play with your doll?" artinya...', options: ['Saya suka boneka', 'Bolehkah saya bermain dengan bonekamu?', 'Ini mobil mainan', 'Terima kasih'], answer: 'Bolehkah saya bermain dengan bonekamu?', emoji: '❓', speak: 'May I play with your doll?' },
+                        { q: 'Jawaban sopan saat teman berkata "Thank you." adalah...', options: ['Here you are.', "You're welcome.", 'I have two cats.', 'No, I do not.'], answer: "You're welcome.", emoji: '🙏', speak: "You're welcome." },
+                        { q: 'Bahasa Inggris dari "Layang-layang" adalah...', options: ['kite', 'ball', 'marble', 'puzzle'], answer: 'kite', emoji: '🪁', speak: 'kite' },
+                        { q: 'Pilih gambar untuk "teddy bear":', options: ['🚗', '🧩', '🧸', '⚽'], answer: '🧸', emoji: '❓', speak: 'teddy bear' }
+                    ]
+                },
+                {
+                    id: 'unit8',
+                    number: 'UNIT 8',
+                    title: 'I Like Mangoes',
+                    desc: 'Buah-buahan & Menyatakan Kesukaan',
+                    emoji: '🥭',
+                    themeClass: 'theme-unit8',
+                    headerClass: 'hdr-unit8',
+                    isReview: false,
+                    vocab: [
+                        { en: 'mango', id: 'Mangga', emoji: '🥭', phon: 'meng-go', ex: 'I like mangoes.' },
+                        { en: 'banana', id: 'Pisang', emoji: '🍌', phon: 'be-na-ne', ex: 'I like bananas.' },
+                        { en: 'apple', id: 'Apel', emoji: '🍎', phon: 'e-pel', ex: 'It is a red apple.' },
+                        { en: 'orange', id: 'Jeruk', emoji: '🍊', phon: 'o-renj', ex: "I don't like oranges." },
+                        { en: 'grape', id: 'Anggur', emoji: '🍇', phon: 'greip', ex: 'The grape is sweet.' },
+                        { en: 'watermelon', id: 'Semangka', emoji: '🍉', phon: 'wo-ter-me-lon', ex: 'I like watermelon.' },
+                        { en: 'papaya', id: 'Pepaya', emoji: '🍈', phon: 'pe-pa-ya', ex: 'Mom buys a papaya.' },
+                        { en: 'strawberry', id: 'Stroberi', emoji: '🍓', phon: 'stro-be-ri', ex: 'The strawberry is red.' }
+                    ],
+                    sentences: [
+                        { en: 'I like mangoes.', id: 'Saya suka mangga.', emoji: '🥭', phon: 'ai laik meng-gos' },
+                        { en: 'I like bananas.', id: 'Saya suka pisang.', emoji: '🍌', phon: 'ai laik be-na-nes' },
+                        { en: "I don't like oranges.", id: 'Saya tidak suka jeruk.', emoji: '🍊', phon: 'ai don laik o-ren-jes' },
+                        { en: 'Do you like apples?', id: 'Apakah kamu suka apel?', emoji: '🍎❓', phon: 'du yu laik e-pels?' }
+                    ],
+                    quiz: [
+                        { q: 'Apa arti dari "I like mangoes."?', options: ['Saya suka apel', 'Saya suka mangga', 'Saya suka pisang', 'Saya tidak suka jeruk'], answer: 'Saya suka mangga', emoji: '🥭', speak: 'I like mangoes.' },
+                        { q: 'Bahasa Inggris dari "Semangka" adalah...', options: ['papaya', 'watermelon', 'strawberry', 'grape'], answer: 'watermelon', emoji: '🍉', speak: 'watermelon' },
+                        { q: '"I don\'t like oranges." artinya...', options: ['Saya suka jeruk', 'Saya tidak suka jeruk', 'Ini buah jeruk', 'Saya punya jeruk'], answer: 'Saya tidak suka jeruk', emoji: '🍊', speak: "I don't like oranges." },
+                        { q: 'Bahasa Inggris dari "Anggur" adalah...', options: ['orange', 'banana', 'grape', 'mango'], answer: 'grape', emoji: '🍇', speak: 'grape' },
+                        { q: 'Pilih buah yang bernama "strawberry":', options: ['🍌', '🍓', '🍎', '🍉'], answer: '🍓', emoji: '❓', speak: 'strawberry' }
+                    ]
+                },
+                {
+                    id: 'unit9',
+                    number: 'UNIT 9',
+                    title: 'We Are Having Fun',
+                    desc: 'Aktivitas Seru di Taman Bermain',
+                    emoji: '🛝',
+                    themeClass: 'theme-unit9',
+                    headerClass: 'hdr-unit9',
+                    isReview: false,
+                    vocab: [
+                        { en: 'slide', id: 'Perosotan', emoji: '🛝', phon: 'slaid', ex: 'We play on the slide.' },
+                        { en: 'swing', id: 'Ayunan', emoji: '🎡', phon: 'swing', ex: 'I am playing on the swing.' },
+                        { en: 'seesaw', id: 'Jungkat-jungkit', emoji: '⚖️', phon: 'si-so', ex: 'They play on the seesaw.' },
+                        { en: 'run', id: 'Berlari', emoji: '🏃', phon: 'ran', ex: 'He is running.' },
+                        { en: 'jump', id: 'Melompat', emoji: '🦘', phon: 'jamp', ex: 'I can jump high.' },
+                        { en: 'play', id: 'Bermain', emoji: '🤸', phon: 'plei', ex: "Let's play together!" },
+                        { en: 'laugh', id: 'Tertawa', emoji: '😄', phon: 'laf', ex: 'We laugh together.' },
+                        { en: 'ride a bike', id: 'Naik sepeda', emoji: '🚲', phon: 'raid e baik', ex: 'I ride a bike.' }
+                    ],
+                    sentences: [
+                        { en: 'We are having fun.', id: 'Kami sedang bersenang-senang.', emoji: '🎉', phon: 'wi ar he-ving fan' },
+                        { en: 'I am playing on the swing.', id: 'Saya sedang bermain ayunan.', emoji: '🎡', phon: 'ai em plei-ying on de swing' },
+                        { en: 'He is running.', id: 'Dia (lk) sedang berlari.', emoji: '🏃', phon: 'hi is ra-ning' },
+                        { en: "Let's play together!", id: 'Ayo bermain bersama!', emoji: '🤝', phon: 'lets plei tu-ge-der!' }
+                    ],
+                    quiz: [
+                        { q: 'Apa arti dari "We are having fun."?', options: ['Kami sedang berlari', 'Kami sedang bersenang-senang', 'Saya suka sepeda', 'Ayo bermain'], answer: 'Kami sedang bersenang-senang', emoji: '🎉', speak: 'We are having fun.' },
+                        { q: '"He is running." artinya...', options: ['Dia (lk) sedang berlari', 'Dia (lk) sedang melompat', 'Dia sedang tertawa', 'Saya naik sepeda'], answer: 'Dia (lk) sedang berlari', emoji: '🏃', speak: 'He is running.' },
+                        { q: 'Bahasa Inggris dari "Naik sepeda" adalah...', options: ['jump', 'play', 'ride a bike', 'slide'], answer: 'ride a bike', emoji: '🚲', speak: 'ride a bike' },
+                        { q: 'Bahasa Inggris dari "Tertawa" adalah...', options: ['laugh', 'swing', 'seesaw', 'run'], answer: 'laugh', emoji: '😄', speak: 'laugh' },
+                        { q: 'Pilih gambar untuk "slide":', options: ['🚲', '🛝', '🏃', '😄'], answer: '🛝', emoji: '❓', speak: 'slide' }
+                    ]
+                },
+                {
+                    id: 'review2',
+                    number: 'UNIT REVIEW 2',
+                    title: 'Evaluasi Semester 2',
+                    desc: 'Kuis Gabungan Unit 6–9 (10 Soal)',
+                    emoji: '🏆',
+                    themeClass: 'theme-review2',
+                    headerClass: 'hdr-review2',
+                    isReview: true,
+                    vocab: [],
+                    sentences: [],
+                    quiz: [
+                        { q: '[Unit 6] Bahasa Inggris dari "Ikan" adalah...', options: ['cat', 'fish', 'bird', 'turtle'], answer: 'fish', emoji: '🐟', speak: 'fish' },
+                        { q: '[Unit 6] "I have one dog." artinya saya punya...', options: ['Dua kucing', 'Satu anjing', 'Tiga burung', 'Empat ikan'], answer: 'Satu anjing', emoji: '🐶', speak: 'I have one dog.' },
+                        { q: '[Unit 6] "Four fish" artinya...', options: ['Tiga ikan', 'Empat ikan', 'Lima ikan', 'Dua kucing'], answer: 'Empat ikan', emoji: '4️⃣🐟', speak: 'four fish' },
+                        { q: '[Unit 7] "May I play with your doll?" adalah ungkapan untuk...', options: ['Meminta izin dengan sopan', 'Menyebut buah', 'Menghitung kucing', 'Bermain ayunan'], answer: 'Meminta izin dengan sopan', emoji: '🪆', speak: 'May I play with your doll?' },
+                        { q: '[Unit 7] Bahasa Inggris dari "Mobil mainan" adalah...', options: ['toy car', 'doll', 'kite', 'marble'], answer: 'toy car', emoji: '🚗', speak: 'toy car' },
+                        { q: '[Unit 8] "Do you like apples?" artinya...', options: ['Apakah kamu suka apel?', 'Saya suka mangga', 'Ini buah pisang', 'Saya punya jeruk'], answer: 'Apakah kamu suka apel?', emoji: '🍎', speak: 'Do you like apples?' },
+                        { q: '[Unit 8] Buah "watermelon" adalah...', options: ['Pepaya', 'Semangka', 'Anggur', 'Stroberi'], answer: 'Semangka', emoji: '🍉', speak: 'watermelon' },
+                        { q: '[Unit 8] "I like bananas." artinya...', options: ['Saya suka pisang', 'Saya suka mangga', 'Saya suka apel', 'Saya tidak suka jeruk'], answer: 'Saya suka pisang', emoji: '🍌', speak: 'I like bananas.' },
+                        { q: '[Unit 9] "Let\'s play together!" artinya...', options: ['Ayo berlari!', 'Ayo bermain bersama!', 'Kami tertawa', 'Saya naik sepeda'], answer: 'Ayo bermain bersama!', emoji: '🤝', speak: "Let's play together!" },
+                        { q: '[Unit 9] Bahasa Inggris dari "Jungkat-jungkit" adalah...', options: ['slide', 'swing', 'seesaw', 'jump'], answer: 'seesaw', emoji: '⚖️', speak: 'seesaw' }
+                    ]
+                }
+            ];
+
+            // =========================================================
+            // STATE & LOCALSTORAGE AMAN (TRY/CATCH)
+            // =========================================================
+            const STORAGE_KEY = 'gwe_k1_sem2_offline_v1';
+            const DEFAULT_STATE = {
+                name: 'Adi',
+                avatar: '🧒',
+                speechRate: 0.70,
+                selectedVoiceURI: '',
+                streak: 1,
+                gameScore: 0,
+                progress: { unit6: 0, unit7: 0, unit8: 0, unit9: 0, review2: 0 }
+            };
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return { ...DEFAULT_STATE, progress: { ...DEFAULT_STATE.progress } };
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed !== 'object') {
+                        return { ...DEFAULT_STATE, progress: { ...DEFAULT_STATE.progress } };
+                    }
+                    return {
+                        ...DEFAULT_STATE,
+                        ...parsed,
+                        progress: {
+                            ...DEFAULT_STATE.progress,
+                            ...(parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : {})
+                        }
+                    };
+                } catch (err) {
+                    return { ...DEFAULT_STATE, progress: { ...DEFAULT_STATE.progress } };
+                }
+            }
+
+            let state = loadState();
+            let currentUnit = null;
+            let quizIndex = 0;
+            let quizScore = 0;
+            let gameTarget = null;
+            let englishVoices = [];
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (err) {
+                    // Aman jika localStorage dibatasi browser
+                }
+                updateProfileUI();
+            }
+
+            function getTotalPoints() {
+                const unitSum = Object.values(state.progress || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+                return unitSum * 10 + (Number(state.gameScore) || 0);
+            }
+
+            function escapeAttr(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+            }
+
+            // =========================================================
+            // TEXT-TO-SPEECH (en-US / en-GB, PELAN & AMAN)
+            // =========================================================
+            const PREFERRED_VOICES = [
+                /Google US English/i,
+                /Google UK English Female/i,
+                /Microsoft Aria/i,
+                /Microsoft Jenny/i,
+                /Microsoft Zira/i,
+                /Microsoft Libby/i,
+                /Samantha/i,
+                /Karen/i
+            ];
+
+            function cancelSpeech() {
+                try {
+                    if (window.speechSynthesis) {
+                        window.speechSynthesis.cancel();
+                    }
+                } catch (err) {}
+            }
+
+            function loadVoices() {
+                try {
+                    if (!window.speechSynthesis) return;
+                    const all = window.speechSynthesis.getVoices() || [];
+                    const filtered = all.filter(v => {
+                        const lang = (v.lang || '').replace('_', '-').toLowerCase();
+                        return lang.startsWith('en-us') || lang.startsWith('en-gb');
+                    });
+
+                    filtered.sort((a, b) => {
+                        const ia = PREFERRED_VOICES.findIndex(p => p.test(a.name || ''));
+                        const ib = PREFERRED_VOICES.findIndex(p => p.test(b.name || ''));
+                        const sa = ia === -1 ? 99 : ia;
+                        const sb = ib === -1 ? 99 : ib;
+                        return sa !== sb ? sa - sb : (a.name || '').localeCompare(b.name || '');
+                    });
+
+                    englishVoices = filtered;
+                    populateVoiceDropdown();
+                } catch (err) {}
+            }
+
+            function getActiveVoice() {
+                if (englishVoices.length === 0) loadVoices();
+                if (state.selectedVoiceURI) {
+                    const found = englishVoices.find(v => v.voiceURI === state.selectedVoiceURI);
+                    if (found) return found;
+                }
+                return englishVoices[0] || null;
+            }
+
+            function populateVoiceDropdown() {
+                const select = document.getElementById('voice-select');
+                const status = document.getElementById('voice-status');
+                if (!select || !status) return;
+
+                select.innerHTML = '';
+                if (englishVoices.length === 0) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'Default Perangkat (en-US)';
+                    select.appendChild(opt);
+                    status.textContent = 'Voice en-US/en-GB khusus tidak terdeteksi. Sistem memakai kode bahasa en-US.';
+                    return;
+                }
+
+                const autoOpt = document.createElement('option');
+                autoOpt.value = '';
+                autoOpt.textContent = `Otomatis: ${englishVoices[0].name} (${englishVoices[0].lang})`;
+                select.appendChild(autoOpt);
+
+                englishVoices.forEach(v => {
+                    const opt = document.createElement('option');
+                    opt.value = v.voiceURI;
+                    opt.textContent = `${v.name} (${v.lang})`;
+                    select.appendChild(opt);
+                });
+
+                select.value = englishVoices.some(v => v.voiceURI === state.selectedVoiceURI) ? state.selectedVoiceURI : '';
+                const active = getActiveVoice();
+                status.textContent = active
+                    ? `Aktif: ${active.name} (${active.lang}) • ${englishVoices.length} voice ditemukan.`
+                    : 'Menggunakan bahasa en-US.';
+            }
+
+            function speak(text, customRate) {
+                if (!text) return;
+                try {
+                    if (!window.speechSynthesis) return;
+                    window.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(String(text));
+                    const voice = getActiveVoice();
+                    if (voice) {
+                        u.voice = voice;
+                        u.lang = voice.lang;
+                    } else {
+                        u.lang = 'en-US';
+                    }
+                    u.rate = typeof customRate === 'number' ? customRate : (Number(state.speechRate) || 0.70);
+                    u.pitch = 1.0;
+                    window.speechSynthesis.speak(u);
+                } catch (err) {}
+            }
+
+            try {
+                if (window.speechSynthesis) {
+                    window.speechSynthesis.onvoiceschanged = loadVoices;
+                }
+            } catch (err) {}
+
+            // =========================================================
+            // UPDATE UI PROFIL
+            // =========================================================
+            function updateProfileUI() {
+                const nameDisplay = document.getElementById('student-name-display');
+                const bannerAvatar = document.getElementById('banner-avatar');
+                const profileAvatar = document.getElementById('profile-avatar-preview');
+                const inputName = document.getElementById('input-student-name');
+                const totalPts = document.getElementById('total-points');
+                const profilePts = document.getElementById('profile-total-points');
+                const streakEl = document.getElementById('streak-days');
+                const profileStreak = document.getElementById('profile-streak');
+                const btnRate = document.getElementById('btn-rate');
+                const gameScoreEl = document.getElementById('game-score');
+
+                const pts = getTotalPoints();
+                const rate = Number(state.speechRate) || 0.70;
+                const icon = rate <= 0.60 ? '🐌' : (rate <= 0.75 ? '🐢' : '🐇');
+
+                if (nameDisplay) nameDisplay.textContent = state.name || 'Adi';
+                if (bannerAvatar) bannerAvatar.textContent = state.avatar || '🧒';
+                if (profileAvatar) profileAvatar.textContent = state.avatar || '🧒';
+                if (inputName && document.activeElement !== inputName) inputName.value = state.name || 'Adi';
+                if (totalPts) totalPts.textContent = String(pts);
+                if (profilePts) profilePts.textContent = String(pts);
+                if (streakEl) streakEl.textContent = String(state.streak || 1);
+                if (profileStreak) profileStreak.textContent = `${state.streak || 1} Hari`;
+                if (btnRate) btnRate.textContent = `${icon} ${rate.toFixed(2)}x`;
+                if (gameScoreEl) gameScoreEl.textContent = String(state.gameScore || 0);
+
+                const vSlow = document.getElementById('rate-opt-vslow');
+                const slow = document.getElementById('rate-opt-slow');
+                const norm = document.getElementById('rate-opt-normal');
+                if (vSlow && slow && norm) {
+                    vSlow.className = `btn-bounce speed-opt ${rate <= 0.60 ? 'active-slow' : ''}`;
+                    slow.className = `btn-bounce speed-opt ${rate > 0.60 && rate <= 0.75 ? 'active-slow' : ''}`;
+                    norm.className = `btn-bounce speed-opt ${rate > 0.75 ? 'active-normal' : ''}`;
+                }
+
+                renderAvatarPicker();
+            }
+
+            function renderAvatarPicker() {
+                const picker = document.getElementById('avatar-picker');
+                if (!picker) return;
+                picker.innerHTML = AVATARS.map(av => {
+                    const active = state.avatar === av ? 'active' : '';
+                    return `<button type="button" data-action="set-avatar" data-avatar="${escapeAttr(av)}" class="btn-bounce avatar-opt ${active}">${av}</button>`;
+                }).join('');
+            }
+
+            // =========================================================
+            // NAVIGASI 5 TAB
+            // =========================================================
+            function navigate(view) {
+                cancelSpeech();
+                ['beranda', 'unit-detail', 'materi', 'permainan', 'kamus', 'profil'].forEach(v => {
+                    const el = document.getElementById(`view-${v}`);
+                    if (el) el.classList.add('hidden');
+                });
+
+                const target = document.getElementById(`view-${view}`);
+                if (target) target.classList.remove('hidden');
+
+                const banner = document.getElementById('profile-banner');
+                if (banner) banner.style.display = (view === 'beranda') ? 'block' : 'none';
+
+                ['beranda', 'materi', 'permainan', 'kamus', 'profil'].forEach(n => {
+                    const navEl = document.getElementById(`nav-${n}`);
+                    if (navEl) navEl.classList.toggle('nav-active', n === view);
+                });
+
+                if (view === 'beranda') renderBeranda();
+                else if (view === 'materi') renderMateri();
+                else if (view === 'permainan') startGameRound();
+                else if (view === 'kamus') renderKamus();
+                else if (view === 'profil') populateVoiceDropdown();
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // =========================================================
+            // RENDER BERANDA & MATERI
+            // =========================================================
+            function renderBeranda() {
+                const container = document.getElementById('units-list');
+                if (!container) return;
+
+                container.innerHTML = UNITS.map(u => {
+                    const totalQ = u.quiz.length;
+                    const earned = Number(state.progress[u.id]) || 0;
+                    const pct = Math.min(100, Math.round((earned / totalQ) * 100));
+                    const btnText = earned > 0 ? '▶ BELAJAR' : '▶ MULAI';
+
+                    return `
+                        <div data-action="open-unit" data-unit="${escapeAttr(u.id)}" class="unit-card card-hover ${u.themeClass}">
+                            <div class="unit-info">
+                                <span class="unit-num">${u.number}</span>
+                                <h3 class="unit-title font-fun">${u.title}</h3>
+                                <p class="unit-desc">${u.desc}</p>
+                                <div class="progress-track">
+                                    <div class="progress-fill" style="width:${pct}%"></div>
+                                </div>
+                                <div class="unit-footer">
+                                    <span class="unit-progress-text">Progress: ${pct}% • ⭐ ${earned}/${totalQ}</span>
+                                    <button type="button" data-action="open-unit" data-unit="${escapeAttr(u.id)}" class="btn-bounce btn btn-xs btn-unit">${btnText}</button>
+                                </div>
+                            </div>
+                            <div class="unit-emoji">${u.emoji}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderMateri() {
+                const container = document.getElementById('materi-list');
+                if (!container) return;
+
+                container.innerHTML = UNITS.map(u => `
+                    <div class="materi-card ${u.themeClass}">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                            <div>
+                                <span class="unit-num">${u.number}</span>
+                                <h3 class="unit-title font-fun">${u.title}</h3>
+                                <p class="unit-desc" style="margin-bottom:0;">${u.desc}</p>
+                            </div>
+                            <span style="font-size:2.4rem;">${u.emoji}</span>
+                        </div>
+                        <div class="materi-actions">
+                            ${!u.isReview ? `
+                                <button type="button" data-action="open-unit-tab" data-unit="${escapeAttr(u.id)}" data-tab="kosakata" class="btn-bounce btn btn-xs btn-light">📚 Kosakata</button>
+                                <button type="button" data-action="open-unit-tab" data-unit="${escapeAttr(u.id)}" data-tab="kalimat" class="btn-bounce btn btn-xs btn-light">💬 Kalimat</button>
+                            ` : ''}
+                            <button type="button" data-action="open-unit-tab" data-unit="${escapeAttr(u.id)}" data-tab="kuis" class="btn-bounce btn btn-xs btn-unit">⭐ Kuis (${u.quiz.length} Soal)</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // =========================================================
+            // DETAIL UNIT, KOSAKATA, KALIMAT, KUIS
+            // =========================================================
+            function openUnit(unitId, initialTab) {
+                const found = UNITS.find(u => u.id === unitId);
+                if (!found) return;
+                currentUnit = found;
+
+                const banner = document.getElementById('unit-banner');
+                const numEl = document.getElementById('detail-unit-num');
+                const titleEl = document.getElementById('detail-unit-title');
+                const descEl = document.getElementById('detail-unit-desc');
+                const emojiEl = document.getElementById('detail-unit-emoji');
+                const tabs = document.getElementById('unit-tabs');
+
+                if (banner) banner.className = `detail-banner ${currentUnit.headerClass}`;
+                if (numEl) numEl.textContent = currentUnit.number;
+                if (titleEl) titleEl.textContent = currentUnit.title;
+                if (descEl) descEl.textContent = currentUnit.desc;
+                if (emojiEl) emojiEl.textContent = currentUnit.emoji;
+
+                navigate('unit-detail');
+
+                if (currentUnit.isReview) {
+                    if (tabs) tabs.classList.add('hidden');
+                    initQuiz();
+                } else {
+                    if (tabs) tabs.classList.remove('hidden');
+                    switchUnitTab(initialTab || 'kosakata');
+                }
+            }
+
+            function switchUnitTab(tab) {
+                ['kosakata', 'kalimat', 'kuis'].forEach(t => {
+                    const el = document.getElementById(`tab-${t}`);
+                    if (!el) return;
+                    el.classList.toggle('tab-active', t === tab);
+                });
+
+                if (tab === 'kosakata') renderKosakata();
+                else if (tab === 'kalimat') renderKalimat();
+                else if (tab === 'kuis') initQuiz();
+            }
+
+            function renderKosakata() {
+                const container = document.getElementById('unit-tab-content');
+                if (!container || !currentUnit) return;
+
+                container.innerHTML = `<div class="grid-vocab">` +
+                    currentUnit.vocab.map(v => `
+                        <div class="vocab-card card-hover">
+                            <div class="vocab-emoji">${v.emoji}</div>
+                            <div>
+                                <div class="vocab-en font-fun">${v.en}</div>
+                                <div class="vocab-id">${v.id}</div>
+                                <div class="vocab-phon">${v.phon}</div>
+                                <div class="vocab-ex">"${v.ex}"</div>
+                            </div>
+                            <button type="button" data-action="speak" data-speak="${escapeAttr(v.en)}" class="btn-bounce btn btn-xs btn-sky btn-block">🔊 Dengarkan</button>
+                        </div>
+                    `).join('') + `</div>`;
+            }
+
+            function renderKalimat() {
+                const container = document.getElementById('unit-tab-content');
+                if (!container || !currentUnit) return;
+
+                container.innerHTML = `<div class="stack">` +
+                    currentUnit.sentences.map(s => `
+                        <div class="sentence-card">
+                            <div class="sentence-left">
+                                <span class="sentence-emoji">${s.emoji}</span>
+                                <div>
+                                    <div class="sentence-en font-fun">${s.en}</div>
+                                    <div class="sentence-id">${s.id}</div>
+                                    <div class="sentence-phon">baca: ${s.phon}</div>
+                                </div>
+                            </div>
+                            <button type="button" data-action="speak" data-speak="${escapeAttr(s.en)}" class="btn-bounce btn btn-xs btn-emerald" style="flex-shrink:0;">🔊 Putar</button>
+                        </div>
+                    `).join('') + `</div>`;
+            }
+
+            function initQuiz() {
+                quizIndex = 0;
+                quizScore = 0;
+                renderQuiz();
+            }
+
+            function renderQuiz() {
+                const container = document.getElementById('unit-tab-content');
+                if (!container || !currentUnit) return;
+                const totalQ = currentUnit.quiz.length;
+
+                if (quizIndex >= totalQ) {
+                    if (quizScore > (Number(state.progress[currentUnit.id]) || 0)) {
+                        state.progress[currentUnit.id] = quizScore;
+                        saveState();
+                    }
+                    const badge = quizScore === totalQ ? '🏆' : (quizScore >= Math.ceil(totalQ * 0.7) ? '🌟' : '💪');
+                    speak(quizScore >= Math.ceil(totalQ * 0.7) ? 'Great job!' : 'Keep practicing!');
+
+                    container.innerHTML = `
+                        <div class="card text-center animate-pop" style="padding:28px 18px;">
+                            <div style="font-size:3.8rem;">${badge}</div>
+                            <h3 class="font-fun" style="font-size:1.5rem; margin-top:8px;">Kuis Selesai!</h3>
+                            <p style="font-size:0.95rem; font-weight:700; color:#475569; margin:8px 0 18px;">
+                                Skor kamu: <span style="color:#d97706; font-size:1.2rem;">${quizScore} / ${totalQ}</span> Bintang
+                            </p>
+                            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                                <button type="button" data-action="retry-quiz" class="btn-bounce btn btn-sky">🔄 Ulangi Kuis</button>
+                                <button type="button" data-action="nav" data-view="beranda" class="btn-bounce btn btn-slate">🏠 Beranda</button>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const q = currentUnit.quiz[quizIndex];
+                container.innerHTML = `
+                    <div class="card">
+                        <div class="quiz-top">
+                            <span class="quiz-badge">Soal ${quizIndex + 1} / ${totalQ}</span>
+                            <span style="color:#d97706;">⭐ Benar: ${quizScore}</span>
+                        </div>
+                        <div class="text-center">
+                            <div style="font-size:3rem; margin-bottom:8px;">${q.emoji}</div>
+                            <h3 class="font-fun" style="font-size:1.15rem; margin-bottom:10px;">${q.q}</h3>
+                            ${q.speak ? `
+                                <button type="button" data-action="speak" data-speak="${escapeAttr(q.speak)}" class="btn-bounce btn btn-xs btn-soft-sky">🔊 Dengarkan Kata</button>
+                            ` : ''}
+                        </div>
+                        <div class="quiz-options">
+                            ${q.options.map(opt => `
+                                <button type="button" data-action="quiz-answer" data-answer="${escapeAttr(opt)}" class="btn-bounce quiz-opt-btn">${opt}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            function handleQuizAnswer(selected) {
+                if (!currentUnit) return;
+                const q = currentUnit.quiz[quizIndex];
+                if (!q) return;
+
+                if (selected === q.answer) {
+                    quizScore++;
+                    speak('Correct!');
+                    showModal('Benar! Hebat! 🎉', `Jawaban yang tepat: ${q.answer}`, '🌟', [
+                        { label: 'Lanjut ➔', className: 'btn-emerald', onClick: () => { closeModal(); quizIndex++; renderQuiz(); } }
+                    ]);
+                } else {
+                    speak('Try again!');
+                    showModal('Belum Tepat', `Jawaban yang benar: ${q.answer}`, '💡', [
+                        { label: 'Lanjut ➔', className: 'btn-sky', onClick: () => { closeModal(); quizIndex++; renderQuiz(); } }
+                    ]);
+                }
+            }
+
+            // =========================================================
+            // PERMAINAN: TEBAK SUARA!
+            // =========================================================
+            function getAllVocab() {
+                return UNITS.filter(u => !u.isReview).flatMap(u => u.vocab);
+            }
+
+            function startGameRound() {
+                const all = getAllVocab();
+                const optionsBox = document.getElementById('game-options');
+                if (!all.length || !optionsBox) return;
+
+                gameTarget = all[Math.floor(Math.random() * all.length)];
+                const choices = [gameTarget];
+                while (choices.length < 4 && choices.length < all.length) {
+                    const pick = all[Math.floor(Math.random() * all.length)];
+                    if (!choices.some(c => c.en === pick.en)) choices.push(pick);
+                }
+                choices.sort(() => Math.random() - 0.5);
+
+                optionsBox.innerHTML = choices.map(c => `
+                    <button type="button" data-action="game-answer" data-answer="${escapeAttr(c.en)}" class="btn-bounce game-card-btn">
+                        <span style="font-size:2.4rem;">${c.emoji}</span>
+                        <span class="font-fun" style="font-weight:800; font-size:0.95rem; text-transform:capitalize;">${c.en}</span>
+                        <span style="font-size:0.72rem; font-weight:600; color:#64748b;">${c.id}</span>
+                    </button>
+                `).join('');
+
+                setTimeout(() => {
+                    if (gameTarget) speak(gameTarget.en);
+                }, 220);
+            }
+
+            function handleGameAnswer(selected) {
+                if (!gameTarget) return;
+                if (selected === gameTarget.en) {
+                    state.gameScore = (Number(state.gameScore) || 0) + 10;
+                    saveState();
+                    speak('Awesome!');
+                    showModal('Benar! +10 Poin', `${gameTarget.en} artinya ${gameTarget.id}`, '🎉', [
+                        { label: 'Lanjut Main ➔', className: 'btn-emerald', onClick: () => { closeModal(); startGameRound(); } }
+                    ]);
+                } else {
+                    speak('Oops, try again!');
+                    showModal('Kurang Tepat', 'Dengarkan suaranya sekali lagi ya!', '💪', [
+                        { label: 'Coba Lagi', className: 'btn-amber', onClick: () => { closeModal(); if (gameTarget) speak(gameTarget.en); } }
+                    ]);
+                }
+            }
+
+            // =========================================================
+            // KAMUS MINI
+            // =========================================================
+            function renderKamus() {
+                const input = document.getElementById('kamus-search');
+                const list = document.getElementById('kamus-list');
+                if (!list) return;
+
+                const query = (input ? input.value : '').trim().toLowerCase();
+                const items = getAllVocab().filter(v =>
+                    v.en.toLowerCase().includes(query) ||
+                    v.id.toLowerCase().includes(query) ||
+                    v.phon.toLowerCase().includes(query)
+                );
+
+                if (items.length === 0) {
+                    list.innerHTML = `<p style="grid-column:1 / -1; text-align:center; font-size:0.88rem; font-weight:700; color:#64748b; padding:24px 0;">Kata tidak ditemukan.</p>`;
+                    return;
+                }
+
+                list.innerHTML = items.map(v => `
+                    <div class="vocab-card">
+                        <div class="vocab-emoji" style="font-size:2rem;">${v.emoji}</div>
+                        <div>
+                            <div class="vocab-en font-fun" style="font-size:0.9rem;">${v.en}</div>
+                            <div class="vocab-id">${v.id}</div>
+                            <div class="vocab-phon">${v.phon}</div>
+                        </div>
+                        <button type="button" data-action="speak" data-speak="${escapeAttr(v.en)}" class="btn-bounce btn btn-xs btn-soft-emerald btn-block">🔊 Suara</button>
+                    </div>
+                `).join('');
+            }
+
+            // =========================================================
+            // MODAL KUSTOM
+            // =========================================================
+            function showModal(title, msg, emoji, actions) {
+                const modal = document.getElementById('custom-modal');
+                const titleEl = document.getElementById('modal-title');
+                const msgEl = document.getElementById('modal-msg');
+                const emojiEl = document.getElementById('modal-emoji');
+                const box = document.getElementById('modal-actions');
+                if (!modal || !box) return;
+
+                if (titleEl) titleEl.textContent = title || 'Info';
+                if (msgEl) msgEl.textContent = msg || '';
+                if (emojiEl) emojiEl.textContent = emoji || '🎉';
+
+                box.innerHTML = '';
+                const list = Array.isArray(actions) && actions.length > 0
+                    ? actions
+                    : [{ label: 'Oke', className: 'btn-sky', onClick: closeModal }];
+
+                list.forEach(a => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `btn-bounce btn ${a.className || 'btn-sky'}`;
+                    btn.textContent = a.label || 'Oke';
+                    btn.addEventListener('click', () => {
+                        if (typeof a.onClick === 'function') a.onClick();
+                        else closeModal();
+                    });
+                    box.appendChild(btn);
+                });
+
+                modal.classList.add('open');
+            }
+
+            function closeModal() {
+                const modal = document.getElementById('custom-modal');
+                if (modal) modal.classList.remove('open');
+            }
+
+            // =========================================================
+            // SATU GLOBAL EVENT DELEGATION (data-action)
+            // =========================================================
+            document.addEventListener('click', function (e) {
+                const el = e.target.closest('[data-action]');
+                if (!el) return;
+
+                const action = el.getAttribute('data-action');
+                if (action === 'nav') {
+                    navigate(el.getAttribute('data-view') || 'beranda');
+                } else if (action === 'open-unit') {
+                    openUnit(el.getAttribute('data-unit'));
+                } else if (action === 'open-unit-tab') {
+                    openUnit(el.getAttribute('data-unit'), el.getAttribute('data-tab'));
+                } else if (action === 'unit-tab') {
+                    switchUnitTab(el.getAttribute('data-tab') || 'kosakata');
+                } else if (action === 'speak') {
+                    speak(el.getAttribute('data-speak') || '');
+                } else if (action === 'test-voice') {
+                    speak('Hello! I have two cats. May I play with your doll?');
+                } else if (action === 'toggle-rate') {
+                    const cur = Number(state.speechRate) || 0.70;
+                    state.speechRate = cur <= 0.60 ? 0.70 : (cur <= 0.75 ? 0.85 : 0.58);
+                    saveState();
+                    speak('I have two cats.', state.speechRate);
+                } else if (action === 'set-speed') {
+                    const sp = parseFloat(el.getAttribute('data-speed'));
+                    if (!isNaN(sp)) {
+                        state.speechRate = sp;
+                        saveState();
+                        speak('I have two cats.', sp);
+                    }
+                } else if (action === 'set-avatar') {
+                    const av = el.getAttribute('data-avatar');
+                    if (av) {
+                        state.avatar = av;
+                        saveState();
+                    }
+                } else if (action === 'save-name') {
+                    const input = document.getElementById('input-student-name');
+                    const val = input ? input.value.trim() : '';
+                    if (!val) {
+                        showModal('Nama Kosong', 'Silakan ketik nama siswa terlebih dahulu.', '✏️');
+                        return;
+                    }
+                    state.name = val;
+                    saveState();
+                    showModal('Berhasil Disimpan!', `Halo, ${state.name}! Selamat belajar.`, '😊');
+                } else if (action === 'confirm-reset') {
+                    showModal('Reset Progres?', 'Semua bintang unit dan skor game akan dikembalikan ke 0.', '🔄', [
+                        { label: 'Batal', className: 'btn-slate', onClick: closeModal },
+                        {
+                            label: 'Ya, Reset',
+                            className: 'btn-rose',
+                            onClick: () => {
+                                state.progress = { unit6: 0, unit7: 0, unit8: 0, unit9: 0, review2: 0 };
+                                state.gameScore = 0;
+                                saveState();
+                                closeModal();
+                                navigate('beranda');
+                            }
+                        }
+                    ]);
+                } else if (action === 'quiz-answer') {
+                    handleQuizAnswer(el.getAttribute('data-answer'));
+                } else if (action === 'retry-quiz') {
+                    initQuiz();
+                } else if (action === 'play-game-audio') {
+                    if (gameTarget) speak(gameTarget.en);
+                } else if (action === 'next-game') {
+                    startGameRound();
+                } else if (action === 'game-answer') {
+                    handleGameAnswer(el.getAttribute('data-answer'));
+                }
+            });
+
+            document.addEventListener('input', function (e) {
+                if (e.target && e.target.id === 'kamus-search') renderKamus();
+            });
+
+            document.addEventListener('change', function (e) {
+                if (e.target && e.target.id === 'voice-select') {
+                    state.selectedVoiceURI = e.target.value || '';
+                    saveState();
+                    populateVoiceDropdown();
+                    speak('Hello! I have two cats.');
+                }
+            });
+
+            // Inisialisasi Awal
+            loadVoices();
+            updateProfileUI();
+            navigate('beranda');
+        })();
+    </script>
+</body>
+</html>
